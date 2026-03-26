@@ -42,3 +42,15 @@ docker-compose exec superset superset init
 
 
 Access the Dashboard: Navigate to http://localhost:8088 and connect to the DuckDB URI: duckdb:////app/data/inroads_data.duckdb
+
+
+## 📊 Sample Insights & Visualizations
+
+We have exported the resulting Superset dashboard and the business-logic queries used to generate the KPI scorecards.
+
+- 📄 **[View the Dashboard Export (PDF)](docs/superset_dashboard_export.pdf)**: Visualizes top provider revenue, specialty denial rates, and claim status distribution.
+- 💻 **[View the SQL Queries](dashboard_queries.sql)**: Contains the exact DuckDB SQL dialects used to query the `agg_provider_billing` Medallion mart, complete with business logic documentation.
+
+### Key Metrics Tracked:
+- **Provider Yield Rates:** Percentage of billed revenue successfully collected.
+- **Specialty Denial Trends:** Identifying which medical specialties face the highest audit risks.
