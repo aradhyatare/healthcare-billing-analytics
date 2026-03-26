@@ -1,0 +1,8 @@
+inroads_billing_analytics:
+  outputs:
+    dev:
+      type: duckdb
+      # Update path to point to the bind mount location inside the container
+      path: '/app/data/inroads_data.duckdb' 
+      threads: 4
+  target: dev

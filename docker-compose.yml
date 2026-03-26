@@ -1,0 +1,23 @@
+services:
+  dbt:
+    build:
+      context: .
+      dockerfile: dbt.Dockerfile
+    volumes:
+      # Use a bind mount: map current local folder to /app/data inside container
+      - .:/app/data
+
+  superset:
+    build:
+      context: .
+      dockerfile: superset.Dockerfile
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: 'inroads_advisory_secret_key_123!'
+    volumes:
+      # Use the exact same bind mount
+      - .:/app/data
+    command: ["superset", "run", "-p", "8088", "-h", "0.0.0.0", "--with-threads", "--reload"]
+
+# We no longer need the 'volumes' block at the bottom for shared_data

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: agg_provider_billing
+    description: "Aggregated monthly billing metrics per provider."
+    columns:
+      - name: provider_id
+        tests:
+          - not_null
+      
+      - name: procedure_category
+        tests:
+          - not_null
+          - accepted_values:
+              config:
+                # This ensures our Jinja macro classified everything correctly!
+                values: ['Evaluation and Management', 'Anesthesia', 'Surgery', 'Pharmaceutical', 'Other/Specialty']
+
+      - name: total_claim_volume
+        tests:
+          - not_null

@@ -1,0 +1,7 @@
+inroads_data.duckdb
+data_lake/
+target/
+dbt_packages/
+logs/
+.env
+__pycache__/
