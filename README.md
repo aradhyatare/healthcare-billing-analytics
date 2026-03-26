@@ -27,7 +27,7 @@ This project simulates a real-world healthcare payer analytics environment. It p
 ### Execution
 1. **Clone the repo:**
    ```bash
-   git clone [https://github.com/your-username/healthcare-billing-analytics.git](https://github.com/your-username/healthcare-billing-analytics.git)
+   git clone https://github.com/aradhyatare/healthcare-billing-analytics.git
    cd healthcare-billing-analytics
 
 
